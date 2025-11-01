@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1761971973017,
+    "createdAt": "2025-11-01T04:39:33.017Z",
+    "customer": {
+      "name": "Customer"
+    },
+    "items": [
+      {
+        "id": 6,
+        "name": "Xiaomi Pad 6",
+        "price": 600,
+        "category": "Tablet",
+        "image": "https://picsum.photos/300/200?6",
+        "quantity": 8
+      }
+    ],
+    "total": 4800
+  },
+  {
+    "id": 1761972779723,
+    "createdAt": "2025-11-01T04:52:59.723Z",
+    "customer": {
+      "name": "sđâsd",
+      "email": "sđấ@dfsdfsd.com",
+      "address": "dđ"
+    },
+    "items": [
+      {
+        "id": 2,
+        "name": "Samsung S24 Ultra",
+        "price": 1100,
+        "category": "Phone",
+        "image": "https://picsum.photos/300/200?2",
+        "quantity": 3
+      },
+      {
+        "id": 4,
+        "name": "Dell XPS 13",
+        "price": 1500,
+        "category": "Laptop",
+        "image": "https://picsum.photos/300/200?4",
+        "quantity": 1
+      }
+    ],
+    "total": 4800
+  }
+]

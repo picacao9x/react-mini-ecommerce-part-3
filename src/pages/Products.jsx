@@ -1,0 +1,97 @@
+import React, { useState, useMemo, useContext } from "react";
+import { Link } from "react-router-dom";
+import products from "../data/products.json";
+import Pagination from "../components/Pagination";
+import { CartContext } from "../context/CartContext";
+
+export default function Products() {
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("default");
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 4;
+  const { addItem } = useContext(CartContext);
+
+  const filtered = useMemo(() => {
+    let result = products;
+
+    // Lọc theo từ khóa
+    if (search.trim() !== "") {
+      result = result.filter((p) =>
+        p.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
+    // Sắp xếp theo giá
+    if (sort === "price-asc") result = [...result].sort((a, b) => a.price - b.price);
+    else if (sort === "price-desc") result = [...result].sort((a, b) => b.price - a.price);
+
+    return result;
+  }, [search, sort]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
+  const start = (currentPage - 1) * itemsPerPage;
+  const paginated = filtered.slice(start, start + itemsPerPage);
+
+  return (
+    <div className="container">
+      <h2>All Products</h2>
+
+      {/* Bộ lọc tìm kiếm & sắp xếp */}
+      <div style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
+        <input
+          type="text"
+          placeholder="Search..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{ flex: 1, padding: "0.3rem 0.5rem" }}
+        />
+        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="default">Sort by</option>
+          <option value="price-asc">Price ↑</option>
+          <option value="price-desc">Price ↓</option>
+        </select>
+      </div>
+
+      {/* Danh sách sản phẩm */}
+      <div className="grid">
+        {paginated.map((p) => (
+          <Link
+            key={p.id}
+            to={`/product/${p.id}`}
+            style={{ textDecoration: "none", color: "inherit" }}
+          >
+            <div className="card">
+              <div>
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  style={{ width: "100%", height: "auto" }}
+                />
+                <h3>{p.name}</h3>
+                <p>{p.category}</p>
+                <strong className="price">${p.price}</strong>
+              </div>
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  addItem(p, 1);
+                }}
+                className="btn"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </Link>
+        ))}
+      </div>
+      {filtered.length === 0 && <p>No products found.</p>}
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={(p) => setCurrentPage(p)}
+      />
+    </div>
+  );
+}
